@@ -1,0 +1,51 @@
+
+button, a { touch-action: manipulation; }
+:where(button, a):focus-visible { outline: 3px solid #d97706; outline-offset: 3px; }
+button:active:not(.station-spot) { filter: brightness(.95); }
+#character-grid button { transition: transform .2s, box-shadow .2s, border-color .2s; }
+@media (hover: hover) { #character-grid button:hover { transform: translateY(-4px); } }
+#modal-content { overscroll-behavior: contain; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+#toast-msg { width: max-content; max-width: calc(100vw - 24px); }
+@media (max-width: 639px) {
+  #hud-hint-text { white-space: normal; overflow: visible; text-overflow: clip; }
+}
+
+
+html, body {
+  background-color: #f6efe2;
+  background-image: linear-gradient(180deg, #dcebf5 0, #f6efe2 420px, #efe4cf 100%);
+  background-size: 100% 100%;
+}
+
+.sky-wall {
+  background:
+    radial-gradient(circle at 90% 20%, #fde68a 0 22px, rgba(253,230,138,.35) 23px 36px, transparent 37px),
+    radial-gradient(ellipse 50px 62px at 2% 96%, #4d7c4a 98%, transparent),
+    radial-gradient(ellipse 36px 44px at 9% 100%, #65a05a 98%, transparent),
+    radial-gradient(ellipse 50px 62px at 98% 96%, #4d7c4a 98%, transparent),
+    radial-gradient(ellipse 36px 44px at 91% 100%, #65a05a 98%, transparent),
+    linear-gradient(180deg, #8ecdf0 0%, #cdeafb 70%, #eef8fd 100%);
+}
+
+.outside-ground { background-color: #e4d3b4; border-top-color: #a98d66; }
+
+.room-wall {
+  background: linear-gradient(180deg, #fbf6ea 0 68%, #8a5a34 68% 71%, #c99b6d 71% 100%);
+  border-bottom-color: #7a4e2d;
+}
+.room-floor {
+  background-color: #d8b98e;
+  background-image:
+    linear-gradient(to right, rgba(92,58,30,.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(92,58,30,.12) 1px, transparent 1px);
+  background-size: 90px 22px;
+}
